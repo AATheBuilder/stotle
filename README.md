@@ -33,11 +33,11 @@
 
 ---
 
-## See it in 50 seconds
+## See it in 20 seconds
 
 <p align="center">
   <a href="https://aathebuilder.github.io/stotle/assets/launch-reel.mp4"><img src="website/assets/launch-reel-poster.jpg" alt="Watch the Stotle launch reel" width="260"></a><br>
-  <a href="https://aathebuilder.github.io/stotle/assets/launch-reel.mp4"><b>▶ Watch the reel</b></a> · real runs of Browser Use and Screen Use, recorded on a laptop
+  <a href="https://aathebuilder.github.io/stotle/assets/launch-reel.mp4"><b>▶ Watch the reel</b></a> · it uses your PC with your permission, browses the web and makes pictures, video and music
 </p>
 
 ## What it does
