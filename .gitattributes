@@ -1,0 +1,17 @@
+# Line endings: text files are stored and checked out with LF, so commits stop warning about LF/CRLF.
+* text=auto eol=lf
+
+# Windows scripts keep CRLF in the working folder
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Never treated as text
+*.png binary
+*.jpg binary
+*.ico binary
+*.ttf binary
+*.mp3 binary
+*.mp4 binary
+
+# Bundled third-party libraries: no diffs, not counted in language stats
+toolkit/libs/*.js -diff linguist-vendored

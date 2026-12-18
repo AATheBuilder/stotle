@@ -1,0 +1,52 @@
+# Local data, chats, memory, browser profile, uploads, generated media, settings
+data/
+
+# Local LLM weights, runtimes & packs (~130 GB)
+engine/
+
+# Logs & local benchmarks
+logs/
+bench/
+brand/candidates/
+
+# Backups, caches, shortcuts, secrets
+*.bak
+*.log
+*.lnk
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# Toolkit: exclude all scratch/cookies/outputs by default; allowlist core helpers only
+toolkit/*
+!toolkit/fonts/
+!toolkit/libs/
+!toolkit/analyze_data.py
+!toolkit/audit_site.py
+!toolkit/check_rule.py
+!toolkit/export_pdf.py
+!toolkit/fetch.py
+!toolkit/fetch_video.py
+!toolkit/inspect_img.py
+!toolkit/make.py
+!toolkit/qa_design.py
+!toolkit/read_doc.py
+!toolkit/render.py
+!toolkit/render_carousel.py
+!toolkit/render_video.py
+!toolkit/scan_code.py
+!toolkit/search.py
+!toolkit/seclookup.py
+!toolkit/tls_check.py
+!toolkit/transcribe.py
+
+# Claude Code session files
+.claude/
+
+# Optional local add-ons (your own extra models and tools; never part of the repository)
+server/stotle_*_addons.py
+web/addons.js
+playbooks/local/

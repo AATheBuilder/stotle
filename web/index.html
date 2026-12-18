@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Stotle</title>
+<meta name="theme-color" content="#f5f4fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stotle">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest.webmanifest?v=4">
+<link rel="icon" href="/brand/favicon.ico?v=4">
+<link rel="icon" type="image/png" sizes="64x64" href="/brand/favicon-64.png?v=4">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png?v=4">
+<link rel="stylesheet" href="/web/app.css?v=40">
+<script>
+  (function () {
+    var t = (JSON.parse(localStorage.getItem("stotle.ui") || "{}").theme) || "system";
+    var dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    if (innerWidth < 860) document.documentElement.classList.add("narrow");
+  })();
+</script>
+</head>
+<body class="side-closed">
+<div class="ambient"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M9 4v16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></symbol>
+  <symbol id="i-hang" viewBox="0 0 24 24"><path d="M3.2 13.6c4.9-4.4 12.7-4.4 17.6 0l-1.6 2.9-3.6-1.1-.4-2.6a10 10 0 0 0-6.4 0l-.4 2.6-3.6 1.1z"/></symbol>
+  <symbol id="i-micoff" viewBox="0 0 24 24"><path d="M15 10V6a3 3 0 0 0-5.7-1.3M9 9v2a3 3 0 0 0 4.6 2.5M5 11a7 7 0 0 0 11.3 5.5M19 11a7 7 0 0 1-.6 2.8M12 18v3M4 4l16 16"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4L15.5 7.4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M4 12h11"/><path d="M11 7l5 5-5 5"/><path d="M20 5v14"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 4 3v2H6v-2l4-3zM12 15v6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M7 9l3 3-3 3M12 15h5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-5.8 1A3 3 0 0 0 4 11a3 3 0 0 0 1.5 5.5A3 3 0 0 0 12 18zM12 5a3 3 0 0 1 5.8 1A3 3 0 0 1 20 11a3 3 0 0 1-1.5 5.5A3 3 0 0 1 12 18z"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="3"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cols" viewBox="0 0 24 24"><rect x="3" y="4" width="7.5" height="16" rx="2.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="2.5"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7.5h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M3 9h18M7 6.5h.01"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+</svg>
+
+<aside class="side glass" id="side">
+  <div class="brand">
+    <img src="/brand/avatar-96.png?v=2" data-ava="96" alt="">
+    <b>Stotle</b>
+    <button class="icon-btn" id="closeSide" title="Hide sidebar"><svg class="ic"><use href="#i-side"/></svg></button>
+  </div>
+  <div class="space-tabs" id="spaceTabs" role="tablist">
+    <button data-space="chat" role="tab" title="Chat: ask, create, code"><svg class="ic sm"><use href="#i-chat"/></svg><span>Chat</span></button>
+    <button data-space="browser" role="tab" title="Browser Use: Stotle does things on websites in its own browser"><svg class="ic sm"><use href="#i-globe"/></svg><span>Browser</span></button>
+    <button data-space="screen" role="tab" title="Screen Use: Stotle works the apps on your PC"><svg class="ic sm"><use href="#i-screen"/></svg><span>Screen</span></button>
+  </div>
+  <button class="new-chat" id="newChat"><svg class="ic"><use href="#i-edit"/></svg>New chat<kbd>Ctrl Shift O</kbd></button>
+  <div class="search"><svg class="ic sm"><use href="#i-search"/></svg><input id="search" placeholder="Search chats" autocomplete="off" aria-label="Search chats" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></div>
+  <div class="proj-box" id="projBox"></div>
+  <div class="sel-bar" id="selBar" hidden>
+    <b id="selCount">1 selected</b>
+    <button class="btn" id="selAll" title="Select every chat in this list">All</button>
+    <button class="btn danger" id="selDelete">Delete</button>
+    <button class="icon-btn" id="selCancel" title="Cancel (Esc)"><svg class="ic sm"><use href="#i-x"/></svg></button>
+  </div>
+  <nav class="chat-list" id="chatList"></nav>
+  <details class="side-prefs">
+    <summary><svg class="ic sm chev"><use href="#i-chev"/></svg><span>Preferences</span></summary>
+  <label class="side-toggle" title="Before showing a website or SVG, Stotle looks at screenshots of it and improves it (up to 2 rounds)">
+    <span>Design review</span>
+    <input type="checkbox" id="reviewToggle"><i class="sw"></i>
+  </label>
+  <label class="side-toggle" title="After Stotle changes files or runs code, a second pass compares its answer with what actually happened and has it fix what is wrong">
+    <span>Check finished work</span>
+    <input type="checkbox" id="checkToggle"><i class="sw"></i>
+  </label>
+  <label class="side-toggle" title="Show replies at a calm reading pace">
+    <span>Smooth typing</span>
+    <input type="checkbox" id="smoothToggle"><i class="sw"></i>
+  </label>
+  </details>
+  <div class="side-foot">
+    <button class="engine-pill" id="enginePill" title="Model status"><i class="dot" id="engineDot"></i><span id="engineText">Connecting…</span></button>
+    <button class="icon-btn" id="openSettings" title="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<main class="main">
+  <header class="top">
+    <button class="icon-btn open-side" id="openSide" title="Chats"><svg class="ic"><use href="#i-side"/></svg></button>
+    <div class="title" id="chatTitle" title="Rename">New chat</div>
+    <div class="spacer"></div>
+    <div class="meter" id="meter" title="Context used / total · reading speed in · writing speed out">
+      <span class="ctx"><i class="ctx-bar"><b id="ctxFill"></b></i><span id="ctxTxt">0 / 256k</span></span>
+      <span class="spd"><span class="in" id="inTxt">in –</span><span class="out" id="outTxt">out –</span></span>
+    </div>
+    <div class="status-chip" id="statusChip"><i class="dot" id="chipDot"></i><span class="lbl" id="chipText">Stotle</span></div>
+    <button class="icon-btn call-start" id="callTop" aria-label="Voice call" data-tip="Voice call"><svg class="ic"><use href="#i-phone"/></svg></button>
+    <button class="icon-btn" id="contChat" aria-label="Continue in a new chat (carries this chat forward)" data-tip="Continue in a new chat" hidden><svg class="ic"><use href="#i-fwd"/></svg></button>
+    <button class="icon-btn" id="browserTop" aria-label="Stotle's browser" data-tip="Stotle's browser"><svg class="ic"><use href="#i-globe"/></svg></button>
+    <button class="icon-btn" id="newChatTop" aria-label="New chat" data-tip="New chat"><svg class="ic"><use href="#i-edit"/></svg></button>
+  </header>
+
+  <section class="thread" id="thread"><div class="thread-inner" id="threadInner"></div></section>
+  <button class="jump hidden" id="jump" title="Jump to latest"><svg class="ic"><use href="#i-down"/></svg></button>
+
+  <footer class="composer-wrap">
+    <div class="composer" id="composer">
+      <div class="media-menu glass hidden" id="mediaMenu" role="dialog" aria-label="Options"></div>
+      <div class="attach-row" id="attachRow"></div>
+      <textarea id="input" rows="1" placeholder="Ask Stotle anything" enterkeyhint="enter" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></textarea>
+      <div class="comp-row">
+        <button class="icon-btn" id="attachBtn" title="Add pictures or files"><svg class="ic"><use href="#i-clip"/></svg></button>
+        <div class="seg" id="modeSeg">
+          <button data-mode="chat" class="on" title="Chat: ask, write, code"><svg class="ic sm"><use href="#i-chat"/></svg><span class="t">Chat</span></button>
+          <button data-mode="image" title="Create a picture"><svg class="ic sm"><use href="#i-image"/></svg><span class="t">Image</span></button>
+          <button data-mode="video" title="Create a video"><svg class="ic sm"><use href="#i-video"/></svg><span class="t">Video</span></button>
+          <button data-mode="music" title="Create music"><svg class="ic sm"><use href="#i-music"/></svg><span class="t">Music</span></button>
+        </div>
+        <i class="comp-sep" aria-hidden="true"></i>
+        <button class="chip" id="thinkChip" title="How much Stotle thinks first"><svg class="ic sm"><use href="#i-bulb"/></svg><span class="t" id="thinkText">Think</span></button>
+        <button class="chip hidden" id="imgModelChip" title="Picture style"><span id="imgModelText">Fast</span></button>
+        <button class="chip hidden" id="imgSizeChip" title="Shape"><span id="imgSizeText">Square</span></button>
+        <button class="chip hidden" id="vidChip" title="Video options"><span id="vidText">5 s · Wide</span></button>
+        <button class="chip hidden" id="musChip" title="Music options"><span id="musText">60 s · Vocals</span></button>
+        <div class="grow"></div>
+        <button class="icon-btn call-start" id="callBtn" title="Voice call"><svg class="ic"><use href="#i-phone"/></svg></button>
+        <button class="icon-btn mic" id="micBtn" title="Speak"><svg class="ic"><use href="#i-mic"/></svg></button>
+        <button class="send" id="sendBtn" title="Send" disabled><svg class="ic"><use href="#i-send"/></svg></button>
+      </div>
+    </div>
+    <div class="fine"><svg class="ic sm"><use href="#i-lock"/></svg><span>Stotle runs privately on your laptop.</span></div>
+  </footer>
+  <input type="file" id="fileInput" multiple hidden accept="image/*,.txt,.md,.py,.js,.ts,.json,.csv,.html,.css,.xml,.yaml,.yml,.ini,.log,.bat,.ps1,.sh,.sql,.java,.c,.cpp,.h,.cs,.go,.rs,.rb,.php,.toml">
+</main>
+
+<aside class="bpane glass" id="bpane" aria-label="Stotle's browser">
+  <div class="bp-grip" id="bpGrip" title="Drag to resize · double-click to reset" role="separator" aria-orientation="vertical"></div>
+  <div class="bp-bar">
+    <button class="icon-btn" data-bp="back" title="Back"><svg class="ic sm" style="transform:scaleX(-1)"><use href="#i-chev"/></svg></button>
+    <button class="icon-btn" data-bp="forward" title="Forward"><svg class="ic sm"><use href="#i-chev"/></svg></button>
+    <button class="icon-btn" data-bp="reload" title="Reload"><svg class="ic sm"><use href="#i-redo"/></svg></button>
+    <form id="bpForm" class="bp-url"><input id="bpUrl" placeholder="Type an address or search" autocomplete="off" spellcheck="false"></form>
+    <button class="icon-btn" data-bp="close" title="Close panel"><svg class="ic sm"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="bp-view" id="bpView">
+    <img id="bpImg" alt="Stotle's browser" tabindex="0" draggable="false">
+    <div class="bp-empty" id="bpEmpty"><svg class="ic"><use href="#i-globe"/></svg><b>Stotle's browser</b><span>When Stotle browses, you see it here live. You can also type an address above, and click or type in the page yourself, for example to log in.</span></div>
+    <section class="bp-act hidden" id="bpAct" aria-label="What Stotle did in the browser">
+      <div class="bp-act-h"><b>Activity</b><small id="bpActN"></small></div>
+      <ol id="bpActList"></ol>
+      <p class="bp-act-tip">Click the page to take over: you can scroll, type and log in yourself.</p>
+    </section>
+    <div class="bp-busy hidden" id="bpBusy"><span class="dots"><i></i><i></i><i></i></span>Stotle is using the browser</div>
+  </div>
+</aside>
+
+<div class="call hidden" id="call" aria-live="polite">
+  <div class="call-glow"></div>
+  <div class="call-top"><span class="call-dot"></span><span id="callTimer">0:00</span></div>
+  <div class="call-center">
+    <div class="call-orb" id="callOrb">
+      <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
+      <img src="/brand/avatar-256.png?v=2" data-ava="256" alt="">
+    </div>
+    <div class="call-state" id="callState">Connecting…</div>
+    <div class="call-cap">
+      <p class="you" id="capYou"></p>
+      <p class="bot" id="capBot"></p>
+    </div>
+  </div>
+  <div class="call-btns">
+    <button class="cbtn" id="callMute" title="Mute"><svg class="ic"><use href="#i-mic"/></svg></button>
+    <button class="cbtn end" id="callEnd" title="Hang up"><svg class="ic"><use href="#i-hang"/></svg></button>
+  </div>
+</div>
+
+<script src="/web/md.js?v=4"></script>
+<script src="/web/addons.js?v=1"></script>
+<script src="/web/app.js?v=67"></script>
+</body>
+</html>

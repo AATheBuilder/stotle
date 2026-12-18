@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HeyStotle — Private AI on your own machine</title>
+  <meta name="description" content="HeyStotle is a private, local-first AI companion for Windows with reasoning, coding, music generation, HD video, studio imagery, voice calls, and a live browser.">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="nav" id="topNav">
+    <a class="nav-brand" href="#top">
+      <img src="assets/stotle-emblem.png" alt="HeyStotle">
+      <span>HeyStotle<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#workspace">Demos</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#why-local">Why local</a>
+      <a href="#models">Models</a>
+      <a href="#get-started">Setup</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-btn" id="themeToggle" type="button" title="Toggle light and dark theme"></button>
+      <a class="btn btn-primary" href="#get-started">Get HeyStotle</a>
+    </div>
+  </header>
+
+  <!-- Scroll-Driven Ancient Greek Senate Hero -->
+  <section class="hero-track" id="top" aria-label="HeyStotle">
+    <div class="hero-stage" id="heroStage">
+      <div class="senate-layer" aria-hidden="true">
+        <img class="senate-img light" src="assets/senate-light.png" alt="">
+        <img class="senate-img dark" src="assets/senate-dark.png" alt="">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-center">
+        <div class="portal-emblem" aria-hidden="true">
+          <span class="emblem-ring"></span>
+          <div class="emblem-disc">
+            <img src="assets/stotle-emblem.png" alt="Stotle">
+          </div>
+        </div>
+
+        <h1 class="hero-title">HeyStotle<span class="brand-dot">.</span></h1>
+        <p class="hero-sub">Private AI that runs on your own machine. Chat, code, music, video, and live browsing — zero cloud required.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#get-started">Download for Windows</a>
+          <a class="btn btn-secondary btn-lg" href="#workspace">See how it works</a>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <i class="scroll-line"></i>
+      </div>
+
+      <div class="portal-veil" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <main class="page-body">
+
+    <!-- Section 1: Interactive Workspace -->
+    <section class="section first" id="workspace">
+      <div class="container">
+        <div class="workspace-head reveal">
+          <div>
+            <div class="kicker">Live local outputs</div>
+            <h2 class="section-h">Five real demos, generated on one laptop GPU.</h2>
+          </div>
+          <div class="mode-tabs" role="tablist" aria-label="Stotle demos">
+            <button class="mode-tab active" data-mode="music" role="tab">Music</button>
+            <button class="mode-tab" data-mode="cinema" role="tab">Video</button>
+            <button class="mode-tab" data-mode="studio" role="tab">Image</button>
+            <button class="mode-tab" data-mode="chat" role="tab">Chat &amp; Code</button>
+            <button class="mode-tab" data-mode="unfiltered" role="tab">Unfiltered</button>
+          </div>
+        </div>
+
+        <div class="app-frame reveal">
+          <div class="app-bar">
+            <div class="app-bar-left">
+              <img src="assets/stotle-emblem.png" alt="">
+              <span>HeyStotle · Local</span>
+            </div>
+            <div class="app-bar-right">
+              <i class="live-dot"></i>
+              <span id="agoraTelemetry">9.3 s · 320 kbps MP3 · LLM loaded</span>
+            </div>
+          </div>
+
+          <div class="app-stage">
+            <div class="stage-chat" id="agoraChat"></div>
+            <aside class="stage-spec" id="agoraSpec"></aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1.5: Full Capabilities -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="reveal">
+          <div class="kicker">Capabilities</div>
+          <h2 class="section-h">Everything Stotle does out of the box.</h2>
+          <p class="section-lead">Built as a complete local workstation — not a thin chat wrapper. Every tool, playbook, and media engine works together inside one interface.</p>
+        </div>
+
+        <div class="cap-grid reveal">
+          <article class="cap-item">
+            <div class="cap-head"><h3>256k Context &amp; Compaction</h3><span class="cap-tag">Reasoning</span></div>
+            <p>Long sessions automatically summarize older turns and carry forward into new chats without losing decisions or project notes.</p>
+          </article>
+          <article class="cap-item">
+            <div class="cap-head"><h3>Unfiltered Local Weights</h3><span class="cap-tag">Sovereign</span></div>
+            <p>Run any open-weight GGUF or Strata/Basalt model locally. Zero corporate refusals, zero preachy lectures, complete user control.</p>
+          </article>
+          <article class="cap-item">
+            <div class="cap-head"><h3>Suno-Style Music Studio</h3><span class="cap-tag">ACE-Step 1.5</span></div>
+            <p>Generate 320 kbps vocal songs or instrumentals from style tags and [Verse]/[Chorus] lyrics in ~10 seconds without unloading your LLM.</p>
+          </article>
+          <article class="cap-item">
+            <div class="cap-head"><h3>HD Video + Native Audio</h3><span class="cap-tag">LTX-2.5 22B</span></div>
+            <p>2-stage distilled video with synchronized ambient sound and dialogue, plus image-to-video animation and automatic GPU VRAM handoff.</p>
+          </article>
+          <article class="cap-item">
+            <div class="cap-head"><h3>Images &amp; Edits</h3><span class="cap-tag">Krea 2 · Z-Image</span></div>
+            <p>Switch between fast concepts, flagship studio photography, and multi-image editing.</p>
+          </article>
+          <article class="cap-item">
+            <div class="cap-head"><h3>Live Interactive Browser</h3><span class="cap-tag">Chrome Panel</span></div>
+            <p>Watch Stotle navigate live beside your chat. Click the viewport to scroll, solve a CAPTCHA, or sign in yourself — it never touches passwords.</p>
+          </article>
+          <article class="cap-item">
+            <div class="cap-head"><h3>Live Excel &amp; Word Control</h3><span class="cap-tag">Office Native</span></div>
+            <p>Reads and edits open Excel workbooks and Word documents directly — formulas, cleanup, formatting, and summaries without exporting CSVs.</p>
+          </article>
+          <article class="cap-item">
+            <div class="cap-head"><h3>Screen Vision &amp; Design QA</h3><span class="cap-tag">Multimodal</span></div>
+            <p>Inspects your screen on demand, builds coded HTML/SVG/MP4 graphics, and runs a visual screenshot self-review loop before delivering.</p>
+          </article>
+          <article class="cap-item">
+            <div class="cap-head"><h3>Voice, Automations &amp; Mobile</h3><span class="cap-tag">0 VRAM Voice</span></div>
+            <p>Duplex CPU voice calls (Whisper + Kokoro), scheduled tasks, folder watchers, 29 expert playbooks, and phone access over Tailscale.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Four Pillars -->
+    <section class="section" id="why-local">
+      <div class="container">
+        <div class="reveal">
+          <div class="kicker">Why local</div>
+          <h2 class="section-h">Built to be owned, not rented by the token.</h2>
+          <p class="section-lead">Your chats, source code, songs, and photos stay on your hard drive. Use it from your desktop or securely from your phone over Tailscale.</p>
+        </div>
+
+        <div class="columns-grid reveal">
+          <article class="col-item">
+            <div class="col-num">01</div>
+            <h3 class="col-title">Private by default</h3>
+            <p class="col-desc">Nothing leaves your PC. No training on your prompts, no silent policy changes, and no per-seat cloud subscriptions.</p>
+            <div class="col-foot">0 BYTES TO CLOUD</div>
+          </article>
+
+          <article class="col-item">
+            <div class="col-num">02</div>
+            <h3 class="col-title">Full media suite</h3>
+            <p class="col-desc">Generate vocal songs with ACE-Step 1.5, HD video with synchronized audio via LTX-2.5, and studio images with Krea 2.</p>
+            <div class="col-foot">NATIVE COMFYUI</div>
+          </article>
+
+          <article class="col-item">
+            <div class="col-num">03</div>
+            <h3 class="col-title">Real desktop tools</h3>
+            <p class="col-desc">Edits files, runs PowerShell commands, works inside open Excel and Word documents, and shares a live Chrome browser.</p>
+            <div class="col-foot">29 PLAYBOOKS INCLUDED</div>
+          </article>
+
+          <article class="col-item">
+            <div class="col-num">04</div>
+            <h3 class="col-title">Zero-VRAM voice</h3>
+            <p class="col-desc">Two-way voice calls run entirely on CPU with Whisper and Kokoro-82M so your GPU stays free for reasoning and media.</p>
+            <div class="col-foot">CPU STT + TTS</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Statement -->
+    <section class="section">
+      <div class="container statement-grid reveal">
+        <p class="statement-quote">
+          No cloud queue. No monthly token bill. Your entire AI stack running quietly on your own hardware.
+        </p>
+        <div class="ledger">
+          <div class="ledger-row">
+            <span class="ledger-val">0 ms</span>
+            <span class="ledger-lbl">Cloud queue or API throttle</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-val">$0</span>
+            <span class="ledger-lbl">Monthly subscription fees</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-val">256k</span>
+            <span class="ledger-lbl">Local context window</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Supported Local Models -->
+    <section class="section" id="models">
+      <div class="container">
+        <div class="reveal">
+          <div class="kicker">Local engines</div>
+          <h2 class="section-h">Open-weight models, coordinated automatically.</h2>
+          <p class="section-lead">Automatic VRAM handoff and spill recovery keep your chat model fast while giving heavy video workflows full GPU memory when needed.</p>
+        </div>
+
+        <table class="models-table reveal">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Recommended Model</th>
+              <th>Typical Speed</th>
+              <th>Memory</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="engine-name">Chat, Code &amp; Vision</span><span class="engine-sub">Tool calling, 256k context, visual QA</span></td>
+              <td>Qwen4 35B-A3B MoE (IQ3 / IQ4)</td>
+              <td>100–350 tok/s</td>
+              <td><span class="mono-tag">18–20 GB VRAM</span></td>
+            </tr>
+            <tr>
+              <td><span class="engine-name">Music Generation</span><span class="engine-sub">Full songs with vocals or instrumentals</span></td>
+              <td>ACE-Step 1.5 Turbo AIO</td>
+              <td>9–15 s / track</td>
+              <td><span class="mono-tag">Runs alongside LLM</span></td>
+            </tr>
+            <tr>
+              <td><span class="engine-name">Video &amp; Audio</span><span class="engine-sub">2-stage HD video with native audio</span></td>
+              <td>LTX-2.5 22B Distilled NVFP4</td>
+              <td>45–70 s / clip</td>
+              <td><span class="mono-tag">Auto VRAM swap</span></td>
+            </tr>
+            <tr>
+              <td><span class="engine-name">Images &amp; Edits</span><span class="engine-sub">Fast concepts, studio lighting, multi-image edit</span></td>
+              <td>Krea 2 Turbo &amp; Z-Image Turbo</td>
+              <td>5–10 s / frame</td>
+              <td><span class="mono-tag">Runs alongside LLM</span></td>
+            </tr>
+            <tr>
+              <td><span class="engine-name">Voice Calls</span><span class="engine-sub">Live duplex voice and dictation</span></td>
+              <td>Whisper base.en + Kokoro-82M</td>
+              <td>~250 ms latency</td>
+              <td><span class="mono-tag">0 GB VRAM (CPU)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Setup CTA -->
+    <section class="section" id="get-started">
+      <div class="container">
+        <div class="closing-box reveal">
+          <div class="closing-copy">
+            <h2>Ready to run HeyStotle locally?</h2>
+            <p>Built for Windows with NVIDIA GPUs and ComfyUI. Follow the README to drop in your open-weight models and launch in one click.</p>
+          </div>
+          <div class="hero-actions" style="margin-top:0">
+            <a class="btn btn-primary btn-lg" href="https://github.com/AATheBuilder/stotle" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-secondary btn-lg" href="#top">Back to top</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>heystotle.com</span>
+      <div class="footer-links">
+        <a href="#workspace">Workspace</a>
+        <a href="#why-local">Why local</a>
+        <a href="#models">Models</a>
+        <a href="https://github.com/AATheBuilder/stotle" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

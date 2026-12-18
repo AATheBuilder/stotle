@@ -1,0 +1,27 @@
+# Stotle app server (port 8070) and voice sidecar (port 8072).
+# Install into the Python that runs Stotle (3.12+):  pip install -r requirements.txt
+# Versions are not pinned: this is the list of packages the code imports.
+#
+# The media bridge (server/stotle_media.py) runs inside ComfyUI's own .venv, not here.
+# It needs aiohttp, huggingface_hub, numpy, opencv-python and onnxruntime in that .venv.
+
+# --- App server
+aiohttp
+psutil
+beautifulsoup4
+lxml
+pillow
+pywebpush                           # push notifications (brings py-vapid and cryptography)
+comtypes; sys_platform == "win32"   # Screen Use: Windows UI Automation
+pywin32; sys_platform == "win32"    # Office integration
+
+# --- Voice sidecar
+numpy
+faster-whisper                      # speech-to-text, used first
+openai-whisper                      # speech-to-text fallback (imported at start-up, so required)
+kokoro-onnx                         # local text-to-speech (needs the two voice files, see the README)
+onnxruntime
+
+# --- Optional
+# phonemizer                        # faster local speech, needs eSpeak NG installed
+# edge-tts                          # Microsoft's online voices; off unless "online_voice": true in data/settings.json

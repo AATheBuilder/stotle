@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeyStotle · Your private AI companion, on your own PC</title>
+<meta name="description" content="Stotle is a private AI assistant that runs on your own Windows PC. It chats, browses the web, works your desktop and makes pictures, video and music, with no monthly fee and nothing uploaded.">
+<meta name="theme-color" content="#0a0616">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HeyStotle">
+<meta property="og:title" content="HeyStotle · Your private AI companion">
+<meta property="og:description" content="A private AI assistant that runs on your own Windows PC. Chat, browser tasks, desktop control, pictures, video and music, with no monthly fee.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/face.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: an editorial page. Left-aligned, oversized type on a 12-column grid, hairlines instead of boxes,
+   real screenshots as the pictures. One orchestrated moment: Stotle's eye opens as a portal onto the page. */
+:root {
+  --night: #0a0616; --plum: #140c29; --bone: #f2edff; --haze: #9d93bf; --line: rgba(190,170,255,.16);
+  --iris: #a78bfa; --clay: #ffc4a3;
+  --eye-x: 41.4%; --eye-y: 47%;
+  --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --night: #f4f0fb; --plum: #ffffff; --bone: #171029; --haze: #6c6488; --line: rgba(60,40,140,.16);
+  --iris: #6747e8; --clay: #c0532a;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; }
+body { background: var(--night); color: var(--bone); font-family: var(--body); font-size: 17px; line-height: 1.55; overflow-x: clip; transition: background .5s, color .5s; }
+body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--iris); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(1280px, 100% - 44px); margin-inline: auto; }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--haze); }
+em.s { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--iris); }
+h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.045em; line-height: .96; font-size: clamp(44px, 9.2vw, 124px); text-wrap: balance; }
+h2 em.s { font-size: 1.06em; }
+.lede { font-size: clamp(18px, 2.1vw, 23px); line-height: 1.45; color: var(--haze); max-width: 34em; }
+.lede b { color: var(--bone); font-weight: 500; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; border-radius: 999px; font-weight: 600; font-size: 15.5px; border: 1px solid var(--line); transition: background .25s, color .25s, border-color .25s, transform .25s; white-space: nowrap; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn:hover { border-color: var(--bone); transform: translateY(-1px); }
+.btn.solid { background: var(--bone); color: var(--night); border-color: var(--bone); }
+.btn.solid:hover { background: var(--iris); border-color: var(--iris); color: #fff; }
+.btn small { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; opacity: .65; font-weight: 400; }
+
+/* nav */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 60; padding: 16px 0; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+.nav.solid { background: color-mix(in srgb, var(--night) 90%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 22px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: -.03em; }
+.brand img { width: 30px; height: 30px; border-radius: 50%; }
+.brand i { font-style: normal; color: var(--iris); }
+.nav nav { margin-left: auto; display: flex; gap: 26px; }
+.nav nav a { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--haze); transition: color .2s; }
+.nav nav a:hover { color: var(--bone); }
+.theme { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; }
+.theme svg { width: 17px; height: 17px; }
+[data-theme="dark"] .i-moon, [data-theme="light"] .i-sun { display: none; }
+.nav .btn { padding: 10px 17px; font-size: 14px; }
+@media (max-width: 820px) { .nav nav { display: none; } .theme { margin-left: auto; } .nav .wrap { gap: 10px; } }
+
+/* 1 · hero and portal */
+.hero { height: 340vh; position: relative; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.glow { position: absolute; inset: 0; background: radial-gradient(55% 42% at 68% 40%, color-mix(in srgb, var(--iris) 30%, transparent), transparent 72%), radial-gradient(60% 40% at 10% 105%, color-mix(in srgb, var(--clay) 14%, transparent), transparent 70%); }
+.front { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) auto; padding: 84px max(22px, calc((100vw - 1280px) / 2)) 30px; column-gap: 20px; }
+.face { grid-column: 7 / 13; grid-row: 1; align-self: start; justify-self: end; margin-top: 1vh; width: min(52vh, 100%); aspect-ratio: 1; position: relative; border-radius: 50%; will-change: transform; transform-origin: var(--eye-x) var(--eye-y); }
+/* one face for both themes: the cut-out sits on a disc and ring drawn here, and only those change colour */
+.face::before { content: ""; position: absolute; inset: 5%; border-radius: 50%; border: 3px solid transparent;
+  background: radial-gradient(closest-side, transparent 68%, rgba(124,58,237,.42)) padding-box, radial-gradient(circle at 50% 45%, #150c33, #07030f 72%) padding-box, linear-gradient(165deg, #f0b6ff, #9b6bff 38%, #4f6bff) border-box; }
+[data-theme="light"] .face::before { background: radial-gradient(closest-side, transparent 72%, rgba(103,71,232,.1)) padding-box, radial-gradient(circle at 50% 40%, #ffffff, #e9e3fb 78%) padding-box, linear-gradient(165deg, #9a7bff, #5b3fe0) border-box; }
+/* the outer glow is its own layer behind the disc and fades out as the zoom starts: a blurred shadow scaled many times over is slow to draw and breaks up on the way back */
+.face::after { content: ""; position: absolute; inset: 5%; border-radius: 50%; z-index: -1; pointer-events: none; opacity: var(--glow, 1);
+  box-shadow: 0 0 26px 4px rgba(139,92,246,.8), 0 0 110px 34px rgba(79,70,229,.42); }
+[data-theme="light"] .face::after { box-shadow: 0 0 0 6px rgba(103,71,232,.08), 0 28px 90px rgba(103,71,232,.38); }
+.face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.words { grid-column: 1 / 13; grid-row: 1 / 3; align-self: end; position: relative; z-index: 2; will-change: transform, opacity; pointer-events: none; }
+.words h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.065em; line-height: .8; font-size: clamp(76px, 17.5vw, 290px); margin-left: -.04em; }
+.words h1 i { font-style: normal; color: var(--iris); }
+.meta { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-top: clamp(14px, 2.4vw, 30px); padding-top: 14px; border-top: 1px solid var(--line); }
+.meta p { max-width: 30em; font-size: clamp(15px, 1.5vw, 18px); color: var(--haze); line-height: 1.4; }
+.meta p b { color: var(--bone); font-weight: 500; }
+.meta .mono { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.meta .mono::after { content: ""; width: 1px; height: 34px; background: linear-gradient(var(--iris), transparent); animation: drip 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+.inside { position: absolute; inset: 0; background: var(--night); clip-path: circle(0px at 50% 50%); display: grid; align-items: center; z-index: 5; }
+.inside::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 50% at 50% 55%, color-mix(in srgb, var(--iris) 22%, transparent), transparent 70%); }
+.inside .wrap { position: relative; will-change: transform; }
+.inside h2 { font-size: clamp(46px, 11vw, 170px); }
+.inside .mono { margin-bottom: 22px; display: block; }
+.ringfx { position: absolute; left: 0; top: 0; border-radius: 50%; border: 2px solid var(--iris); box-shadow: 0 0 40px 6px color-mix(in srgb, var(--iris) 60%, transparent), inset 0 0 30px color-mix(in srgb, var(--iris) 40%, transparent); pointer-events: none; z-index: 6; opacity: 0; will-change: transform, width, height; }
+@media (max-width: 820px) {
+  .front { grid-template-rows: auto minmax(0, 1fr) auto; padding-top: 76px; }
+  .face { grid-column: 1 / 13; grid-row: 1 / 3; align-self: center; justify-self: center; margin-top: 0; width: min(44svh, 82vw); }
+  .words h1 { font-size: clamp(58px, 19.5vw, 150px); }
+  .words { grid-row: 3; }
+  .meta { flex-direction: column; align-items: start; gap: 12px; }
+  .meta .mono::after { height: 22px; }
+}
+
+/* shared section rhythm */
+section.s { padding: clamp(90px, 13vw, 190px) 0; position: relative; overflow-x: clip; }
+.head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 26px; align-items: end; }
+.head h2 { grid-column: 1 / 11; }
+.head .lede { grid-column: 1 / 8; }
+.head .say { grid-column: 1 / 13; font-family: var(--display); font-weight: 500; font-size: clamp(25px, 3.5vw, 50px); line-height: 1.12; letter-spacing: -.03em; color: var(--haze); max-width: 23em; text-wrap: balance; }
+.say b { color: var(--bone); font-weight: 500; }
+@media (max-width: 820px) { .head h2, .head .lede { grid-column: 1 / 13; } }
+
+/* 2 · what it is */
+.what { padding-top: clamp(40px, 6vw, 90px); }
+.window { margin-top: clamp(40px, 6vw, 80px); border-radius: clamp(12px, 1.6vw, 22px); overflow: hidden; border: 1px solid var(--line); background: var(--plum); box-shadow: 0 60px 140px -40px color-mix(in srgb, var(--iris) 55%, transparent), 0 30px 60px -30px rgba(0,0,0,.6); }
+.window .bar { display: flex; align-items: center; gap: 8px; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+.window .bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--line); flex: none; }
+.window .bar code { margin-left: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--haze); letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.window .bar code b { color: var(--iris); font-weight: 500; }
+[data-theme="dark"] .only-light, [data-theme="light"] .only-dark { display: none; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--line); }
+.facts div { padding: 22px 20px 0 0; }
+.facts div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.facts b { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(34px, 5vw, 68px); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.facts b small { font-size: .42em; letter-spacing: -.02em; color: var(--iris); margin-left: .12em; }
+.facts span { display: block; margin-top: 10px; color: var(--haze); font-size: 15px; line-height: 1.35; max-width: 16em; }
+@media (max-width: 820px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .facts div { padding-bottom: 22px; } .facts div:nth-child(3) { padding-left: 0; border-left: 0; } .facts div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+
+/* 3 · three tabs + index */
+.tabs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; margin-top: clamp(44px, 7vw, 96px); align-items: start; }
+.tablist { grid-column: 1 / 7; display: flex; flex-direction: column; }
+.tab { text-align: left; padding: 26px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 2.6em minmax(0, 1fr); transition: opacity .3s; opacity: .45; }
+.tab:last-child { border-bottom: 1px solid var(--line); }
+.tab[aria-selected="true"], .tab:hover { opacity: 1; }
+.tab .k { font-family: var(--mono); font-size: 12px; color: var(--iris); padding-top: .9em; letter-spacing: .06em; }
+.tab strong { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4.2vw, 56px); letter-spacing: -.045em; line-height: 1; }
+.tab .d { grid-column: 2; color: var(--haze); font-size: 16.5px; max-width: 30em; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1), margin .45s; }
+.tab .d span { overflow: hidden; }
+.tab[aria-selected="true"] .d { grid-template-rows: 1fr; margin-top: 14px; }
+.viewer { grid-column: 8 / 13; position: sticky; top: 90px; display: grid; justify-items: center; align-items: center; }
+.phone { grid-area: 1 / 1; width: min(330px, 78vw, calc((100vh - 130px) / 2.164)); aspect-ratio: 900 / 1948; border-radius: 44px; padding: 9px; background: linear-gradient(160deg, #3b2f66, #150e2b 40%, #2a2050); box-shadow: 0 50px 110px -30px color-mix(in srgb, var(--iris) 60%, transparent), 0 0 0 1px rgba(255,255,255,.08) inset; opacity: 0; transform: translateY(14px) scale(.98); transition: opacity .5s, transform .6s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 36px; }
+.phone.on { opacity: 1; transform: none; pointer-events: auto; }
+.phone.wide { aspect-ratio: auto; width: 100%; border-radius: 16px; padding: 6px; }
+.phone.wide img { border-radius: 11px; height: auto; }
+@media (max-width: 820px) { .tablist, .viewer { grid-column: 1 / 13; } .viewer { position: relative; top: 0; margin-top: 44px; } }
+.index { margin-top: clamp(80px, 11vw, 160px); }
+.index > .mono { display: block; padding-bottom: 14px; }
+.row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line); transition: padding .35s cubic-bezier(.2,.7,.2,1); }
+.row:last-child { border-bottom: 1px solid var(--line); }
+.row h3 { grid-column: 1 / 5; font-family: var(--display); font-weight: 700; font-size: clamp(24px, 3vw, 40px); letter-spacing: -.04em; line-height: 1.05; transition: color .3s; }
+.row p { grid-column: 5 / 11; color: var(--haze); font-size: 16.5px; }
+.row code { grid-column: 11 / 13; justify-self: end; text-align: right; font-family: var(--mono); font-size: 12px; color: var(--clay); letter-spacing: .04em; }
+@media (hover: hover) { .row:hover { padding-left: 14px; } .row:hover h3 { color: var(--iris); } }
+@media (max-width: 820px) { .row h3 { grid-column: 1 / 8; grid-row: 1; } .row code { grid-column: 8 / 13; grid-row: 1; } .row p { grid-column: 1 / 13; grid-row: 2; margin-top: 6px; } }
+
+/* 4 · samples */
+.made { background: var(--plum); }
+.case { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; margin-top: clamp(44px, 7vw, 96px); align-items: center; row-gap: 36px; }
+.case figure { grid-column: 1 / 6; border-radius: 6px; overflow: hidden; box-shadow: 0 50px 120px -40px rgba(0,0,0,.8); transform: rotate(-1.6deg); }
+.case .tell { grid-column: 7 / 13; }
+.case blockquote { font-family: var(--mono); font-size: clamp(14.5px, 1.5vw, 19px); line-height: 1.6; padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px 18px 18px 4px; color: var(--bone); background: color-mix(in srgb, var(--iris) 9%, transparent); }
+.case blockquote::before { content: "You"; display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--iris); margin-bottom: 8px; }
+.steps { margin-top: 26px; list-style: none; counter-reset: st; }
+.steps li { counter-increment: st; display: grid; grid-template-columns: 3.4em minmax(0, 1fr); padding: 13px 0; border-top: 1px solid var(--line); font-size: 16.5px; color: var(--haze); }
+.steps li::before { content: counter(st, decimal-leading-zero); font-family: var(--mono); font-size: 12.5px; color: var(--clay); padding-top: .25em; }
+.steps li:last-child { border-bottom: 1px solid var(--line); color: var(--bone); }
+.steps li:last-child::before { content: "48 s"; }
+@media (max-width: 820px) { .case figure, .case .tell { grid-column: 1 / 13; } .case figure { max-width: 420px; } }
+.reel-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-top: clamp(70px, 10vw, 140px); }
+.reel-head h3 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 3.4vw, 46px); letter-spacing: -.04em; line-height: 1; }
+.arrows { display: flex; gap: 8px; flex: none; }
+.arrows button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .2s, color .2s; }
+.arrows button:hover { background: var(--bone); color: var(--night); }
+.arrows svg { width: 18px; height: 18px; }
+.reel { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 26px; padding: 0 max(22px, calc((100vw - 1280px) / 2)) 22px; scrollbar-width: none; }
+.reel::-webkit-scrollbar { display: none; }
+.reel { --h: min(56vh, 500px); }
+.reel figure { flex: none; scroll-snap-align: start; scroll-margin-left: max(22px, calc((100vw - 1280px) / 2)); }
+.reel .pic { height: var(--h); width: calc(var(--h) * var(--r, 1)); border-radius: 6px; overflow: hidden; background: var(--night); }
+.reel .pic img, .reel .pic video { width: 100%; height: 100%; object-fit: cover; }
+.reel figcaption { padding-top: 12px; display: flex; justify-content: space-between; gap: 16px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--haze); }
+.reel figcaption b { color: var(--bone); font-weight: 500; }
+.reel .song .pic { width: min(78vw, 420px); }
+@media (max-width: 820px) { .reel { --h: min(44vh, 310px); } .bars { height: 110px; } }
+.reel .song .pic { display: grid; align-content: center; padding: 26px; gap: 18px; border: 1px solid var(--line); }
+.bars { height: 150px; display: flex; align-items: center; gap: 5px; }
+.bars i { flex: 1; border-radius: 2px; background: var(--iris); height: 24%; animation: bar 1.25s ease-in-out infinite paused; }
+.bars.on i { animation-play-state: running; }
+.bars i:nth-child(3n) { animation-delay: -.4s; } .bars i:nth-child(3n+1) { animation-delay: -.9s; } .bars i:nth-child(4n) { animation-delay: -.2s; } .bars i:nth-child(5n) { animation-delay: -.65s; }
+@keyframes bar { 0%, 100% { height: 14%; } 50% { height: 92%; } }
+.song audio { width: 100%; height: 40px; }
+.note { margin-top: 12px; color: var(--haze); font-size: 14.5px; max-width: 46em; }
+
+/* 5 · why */
+.why { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 40px; }
+.why .stick { grid-column: 1 / 6; position: sticky; top: 110px; align-self: start; }
+.why .stick h2 { font-size: clamp(44px, 6.6vw, 100px); }
+.why .stick .lede { margin-top: 24px; }
+.claims { grid-column: 7 / 13; list-style: none; }
+.claims li { padding: 30px 0; border-top: 1px solid var(--line); }
+.claims li:last-child { border-bottom: 1px solid var(--line); }
+.claims h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(31px, 3.7vw, 52px); line-height: 1.04; letter-spacing: -.015em; }
+.claims p { margin-top: 12px; color: var(--haze); max-width: 32em; }
+@media (max-width: 820px) { .why .stick, .claims { grid-column: 1 / 13; } .why .stick { position: static; } }
+.trade { margin-top: clamp(60px, 9vw, 120px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.trade div { padding: clamp(22px, 3vw, 40px); }
+.trade div + div { border-left: 1px solid var(--line); background: color-mix(in srgb, var(--iris) 8%, transparent); }
+.trade .mono { display: block; margin-bottom: 14px; }
+.trade ul { list-style: none; display: grid; gap: 10px; font-size: 16.5px; }
+.trade li { display: grid; grid-template-columns: 1.3em minmax(0, 1fr); }
+.trade li::before { content: "–"; color: var(--haze); }
+.trade div + div li::before { content: "+"; color: var(--iris); font-weight: 600; }
+@media (max-width: 700px) { .trade { grid-template-columns: minmax(0, 1fr); } .trade div + div { border-left: 0; border-top: 1px solid var(--line); } }
+
+/* 6 · get it */
+.rings { position: absolute; left: 50%; top: 0; width: 1500px; aspect-ratio: 1; transform: translate(-50%, -62%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, transparent 59.6%, color-mix(in srgb, var(--iris) 70%, transparent) 60%, transparent 60.5%, transparent 75.6%, color-mix(in srgb, var(--iris) 34%, transparent) 76%, transparent 76.4%, transparent 91.7%, color-mix(in srgb, var(--iris) 16%, transparent) 92%, transparent 92.3%); }
+.get { overflow: clip; }
+@media (max-width: 820px) { .rings { width: 1100px; transform: translate(-50%, -70%); opacity: .5; } }
+.get .wrap { position: relative; }
+.dl { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.clone { display: flex; align-items: center; gap: 12px; margin-top: 18px; max-width: 640px; padding: 7px 7px 7px 20px; border: 1px solid var(--line); border-radius: 999px; }
+.clone code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); font-size: 13px; color: var(--haze); }
+.clone code b { color: var(--clay); font-weight: 400; }
+.clone button { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); font-size: 13.5px; font-weight: 600; flex: none; }
+.helper { margin-top: clamp(60px, 9vw, 120px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 30px; border-top: 1px solid var(--line); padding-top: clamp(30px, 4vw, 50px); }
+.helper .ask { grid-column: 1 / 6; }
+.helper h3 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 3.8vw, 52px); letter-spacing: -.045em; line-height: 1; }
+.helper .ask > p { color: var(--haze); margin-top: 12px; }
+.q { margin-top: 28px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.opts button { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); font-size: 14.5px; font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+.opts button[aria-pressed="true"] { background: var(--bone); color: var(--night); border-color: var(--bone); }
+.result { grid-column: 7 / 13; }
+.result ol { list-style: none; counter-reset: s; }
+.result li { counter-increment: s; display: grid; grid-template-columns: 3em minmax(0, 1fr); padding: 16px 0; border-top: 1px solid var(--line); font-size: 16.5px; }
+.result li:first-child { border-top: 0; padding-top: 0; }
+.result li::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--iris); padding-top: .35em; }
+.result li b { font-weight: 600; display: block; }
+.result li small { display: block; color: var(--haze); font-size: 14.5px; margin-top: 2px; line-height: 1.45; }
+.result .warn { margin-top: 16px; font-size: 14.5px; color: var(--haze); padding: 14px 16px; border-radius: 14px; border: 1px dashed var(--line); }
+.result .warn a { color: var(--iris); font-weight: 600; }
+@media (max-width: 820px) { .helper .ask, .result { grid-column: 1 / 13; } }
+footer { padding: 44px 0 0; border-top: 1px solid var(--line); overflow: hidden; }
+footer .top span { margin-right: auto; }
+footer .top { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--haze); font-size: 14.5px; }
+footer .sign { width: 100%; margin: 34px 0 22px; border-radius: clamp(12px, 1.6vw, 22px); border: 1px solid var(--line); }
+
+/* gentle rise as things enter; content is visible without it */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .window.rise { animation-name: tilt; animation-range: entry 0% cover 26%; transform-origin: 50% 100%; }
+    .case figure.rise { animation-name: drop; animation-range: entry 0% cover 35%; }
+    @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+    @keyframes tilt { from { opacity: .3; transform: perspective(1600px) rotateX(14deg) scale(.9); } to { opacity: 1; transform: perspective(1600px) rotateX(0) scale(1); } }
+    @keyframes drop { from { opacity: 0; transform: rotate(-7deg) translateY(60px); } to { opacity: 1; transform: rotate(-1.6deg); } }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .face img { animation: faceIn 1.1s cubic-bezier(.2,.7,.2,1) backwards; }
+  .words h1 { animation: wordIn 1s cubic-bezier(.2,.7,.2,1) .15s backwards; }
+  .meta { animation: fadeIn .9s ease .55s backwards; }
+  @keyframes faceIn { from { opacity: 0; transform: scale(.86); } }
+  @keyframes wordIn { from { opacity: 0; transform: translateY(.22em); } }
+  @keyframes fadeIn { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .hero { height: auto; } .stage { position: relative; height: auto; overflow: visible; } .front { position: relative; min-height: 100svh; } .inside { position: relative; clip-path: none !important; padding: 100px 0; } .ringfx { display: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon-192.png" alt=""><span>Hey<i>Stotle</i></span></a>
+    <nav><a href="#what">What it is</a><a href="#work">How it works</a><a href="#made">Made with it</a><a href="#why">Why own it</a></nav>
+    <button class="theme" id="themeBtn" aria-label="Switch between dark and light">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M5.2 18.8l1.6-1.6M17.2 6.8l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
+    </button>
+    <a class="btn solid" href="#get">Download</a>
+  </div>
+</header>
+
+<!-- 1 · HERO: scroll zooms into the eye, which opens onto the page -->
+<section class="hero" id="top">
+  <div class="stage" id="stage">
+    <div class="glow"></div>
+    <div class="front" id="front">
+      <div class="face" id="face">
+        <img src="assets/face.webp" width="900" height="900" alt="Stotle, a smiling bearded philosopher modelled in soft clay, inside a glowing violet ring">
+      </div>
+      <div class="words" id="words">
+        <h1>Hey<i>Stotle.</i></h1>
+        <div class="meta">
+          <p><b>Your private AI companion.</b> It chats, browses, works your PC and makes pictures, video and music, on a computer you own.</p>
+          <span class="mono">Scroll to step inside</span>
+        </div>
+      </div>
+    </div>
+    <div class="inside" id="inside">
+      <div class="wrap" id="insideWrap">
+        <span class="mono">Inside your computer</span>
+        <h2>It lives here.<br>It answers <em class="s">only to you.</em></h2>
+      </div>
+    </div>
+    <div class="ringfx" id="ringfx"></div>
+  </div>
+</section>
+
+<!-- 2 · WHAT IT IS -->
+<section class="s what" id="what">
+  <div class="wrap">
+    <div class="head">
+      <p class="say">Stotle is an assistant that runs on your Windows PC. <b>The model, your chats, your files and everything it makes stay on your machine.</b> You open it in a browser tab at an address only your computer can reach.</p>
+    </div>
+    <div class="window rise">
+      <div class="bar"><span></span><span></span><span></span><code><b>127.0.0.1</b>:8070 · a real screenshot</code></div>
+      <img class="only-dark" src="assets/app-browser-dark.jpg" alt="Stotle's Browser Use tab. Asked who founded the school at the Lyceum, it read the Wikipedia page and answered: Aristotle, in 334 BC." width="2000" height="1250">
+      <img class="only-light" src="assets/app-poster-light.jpg" alt="Stotle in light mode showing a finished Midnight Run poster it designed, with its explanation underneath." width="2000" height="1250" loading="lazy">
+    </div>
+    <div class="facts">
+      <div><b>0</b><span>monthly fees, message limits or per-image charges</span></div>
+      <div><b>262<small>k</small></b><span>tokens of conversation it can hold in mind at once</span></div>
+      <div><b>~300<small>tok/s</small></b><span>reply speed on a laptop with a 24 GB graphics card</span></div>
+      <div><b>30<small>+</small></b><span>playbooks it picks up as needed, from tutoring to slide decks</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · HOW IT WORKS -->
+<section class="s" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Three tabs.<br>One <em class="s">assistant.</em></h2>
+      <p class="lede">The same three tabs sit at the top of Stotle's sidebar. Pick how you want it to work, then say what you want in plain words.</p>
+    </div>
+    <div class="tabs">
+      <div class="tablist" role="tablist" aria-label="Ways to work with Stotle">
+        <button class="tab" role="tab" aria-selected="true" data-v="chat" id="t-chat" aria-controls="v-chat"><span class="k">01</span><strong>Chat</strong>
+          <span class="d"><span>Ask, draft, plan and build. Attach pictures, choose how hard it thinks, and it reaches for tools on its own. In the screenshot it has just designed a finished poster from one sentence.</span></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-v="browser" id="t-browser" aria-controls="v-browser"><span class="k">02</span><strong>Browser Use</strong>
+          <span class="d"><span>Give it a job on the web and watch it work in a live panel beside the chat. It reads each page as numbered targets, zooms in on tiny buttons and reports what changed after every click. Take over whenever you like, for example to sign in yourself.</span></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-v="screen" id="t-screen" aria-controls="v-screen"><span class="k">03</span><strong>Screen Use</strong>
+          <span class="d"><span>It works the Windows apps you already have, clicking controls by name and checking each step. It asks before anything that sends or deletes, never types passwords, and one key press stops it at once.</span></span></button>
+      </div>
+      <div class="viewer">
+        <div class="phone on" data-v="chat" id="v-chat" role="tabpanel" aria-labelledby="t-chat"><img src="assets/app-poster-mobile.jpg" alt="Stotle on a phone, showing the poster it made and its explanation." loading="lazy"></div>
+        <div class="phone" data-v="browser" id="v-browser" role="tabpanel" aria-labelledby="t-browser"><img src="assets/app-browser-mobile.jpg" alt="Stotle on a phone in Browser Use, with its answer about the Lyceum." loading="lazy"></div>
+        <div class="phone wide" data-v="screen" id="v-screen" role="tabpanel" aria-labelledby="t-screen"><img src="assets/app-screen-dark.jpg" alt="Stotle's Screen Use tab on a desktop, with starter suggestions." loading="lazy"></div>
+      </div>
+    </div>
+
+    <div class="index">
+      <span class="mono">And the rest of the toolbox</span>
+      <div class="row"><h3>Images</h3><p>Three models to choose from: fast, studio for design and exact text, and lifelike for photos. It can edit your own pictures too.</p><code>≈ 10 s each</code></div>
+      <div class="row"><h3>Video</h3><p>HD clips up to 12 seconds with matching sound, from a sentence or a starting picture.</p><code>LTX 2.5</code></div>
+      <div class="row"><h3>Music</h3><p>Full songs with vocals, or instrumentals, from a mood or your own lyrics.</p><code>ACE-Step 1.5</code></div>
+      <div class="row"><h3>Voice calls</h3><p>Tap the phone icon and talk. It listens, answers out loud and keeps going hands-free.</p><code>runs on CPU</code></div>
+      <div class="row"><h3>Code and files</h3><p>Writes and runs code, edits files and works inside Word, Excel and PowerPoint. Changes wait for your OK.</p><code>asks first</code></div>
+      <div class="row"><h3>Automations</h3><p>Schedule a task for every morning, or have it watch a folder and report what changed.</p><code>hourly · daily</code></div>
+      <div class="row"><h3>Your phone</h3><p>Install it as an app, start a job from the sofa, and get a notification when it is done.</p><code>push</code></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · MADE WITH IT -->
+<section class="s made" id="made">
+  <div class="wrap">
+    <div class="head">
+      <h2>One sentence in.<br>A finished <em class="s">poster</em> out.</h2>
+      <p class="lede">This is the real exchange from the screenshots above. Stotle made the photo, designed the layout and checked its own work. Nothing was retouched.</p>
+    </div>
+    <div class="case">
+      <figure class="rise"><img src="assets/poster.jpg" alt="Midnight Run poster: a runner in a neon city at dusk, large serif title, with distance, start time and meeting point along the bottom." width="1080" height="1350" loading="lazy"></figure>
+      <div class="tell">
+        <blockquote>Make me a poster for Saturday's 10K run. Retro-futurist, purple, portrait shape, with the title "MIDNIGHT RUN". Use the studio model.</blockquote>
+        <ol class="steps">
+          <li><span>Makes the photograph with its studio image model</span></li>
+          <li><span>Sets the type and lays out the page</span></li>
+          <li><span>Renders the file and looks at the result</span></li>
+          <li><span>Finished, and asks whether the 9pm start it assumed is right</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="wrap reel-head">
+    <h3>More from the same laptop</h3>
+    <div class="arrows"><button id="prev" aria-label="Previous sample"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Next sample"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Samples made by Stotle">
+    <figure style="--r:1"><div class="pic"><img src="assets/s4.jpg" alt="A silver-haired woman laughing in a sunlit kitchen" width="1024" height="1024" loading="lazy"></div><figcaption><b>Lifelike</b><span>Qwen Image 2.1 · 12 s</span></figcaption></figure>
+    <figure style="--r:.684"><div class="pic"><img src="assets/s1.jpg" alt="A street food vendor cooking noodles over a flaming wok at night" width="832" height="1216" loading="lazy"></div><figcaption><b>Fast</b><span>Z-Image · 11 s</span></figcaption></figure>
+    <figure style="--r:1.5"><div class="pic"><video src="assets/demo-video.mp4" poster="assets/video-poster.jpg" controls loop playsinline preload="none"></video></div><figcaption><b>Video with sound</b><span>LTX 2.5 · 4 s clip</span></figcaption></figure>
+    <figure style="--r:1"><div class="pic"><img src="assets/s2.jpg" alt="A purple glass perfume bottle on black rock with a violet halo" width="1024" height="1024" loading="lazy"></div><figcaption><b>Studio</b><span>Krea 2 · 13 s</span></figcaption></figure>
+    <figure class="song"><div class="pic"><div class="bars" id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><audio id="song" src="assets/demo-music.mp3" controls preload="none"></audio></div><figcaption><b>Music</b><span>ACE-Step 1.5 · 30 s track</span></figcaption></figure>
+    <figure style="--r:1.4615"><div class="pic"><img src="assets/s6.jpg" alt="A turquoise alpine lake at sunrise with mist and snowy peaks" width="1216" height="832" loading="lazy"></div><figcaption><b>Lifelike</b><span>Qwen Image 2.1 · 9 s</span></figcaption></figure>
+    <figure style="--r:1"><div class="pic"><img src="assets/s5.jpg" alt="An isometric clay-style illustration of a cosy home office at night with a cat asleep on the chair" width="1024" height="1024" loading="lazy"></div><figcaption><b>Studio</b><span>Krea 2 · 11 s</span></figcaption></figure>
+  </div>
+  <div class="wrap"><p class="note">Times include loading the model, on a laptop with a 24 GB NVIDIA graphics card. Smaller cards take longer or need lighter models.</p></div>
+</section>
+
+<!-- 5 · WHY -->
+<section class="s" id="why">
+  <div class="wrap">
+    <div class="why">
+      <div class="stick">
+        <h2>Owned,<br>not <em class="s">rented.</em></h2>
+        <p class="lede">Most assistants live on someone else's servers and charge by the message. Stotle is the other kind.</p>
+      </div>
+      <ul class="claims">
+        <li><h3>Your chats never leave the room.</h3><p>The model runs on your PC, so your conversations, documents and pictures are not uploaded to an AI company. It goes online only for things you ask for, such as browsing the web.</p></li>
+        <li><h3>There is nothing to rent.</h3><p>Once it is set up you pay nothing per message, per image or per month. Use it as much as your hardware allows.</p></li>
+        <li><h3>It asks before it acts.</h3><p>Before Stotle changes a file, runs a command, submits a form or clicks something risky, it shows you and waits. Passwords and payment pages are off limits to it.</p></li>
+        <li><h3>One window, not six subscriptions.</h3><p>Chat, web tasks, desktop control, pictures, video, music and voice share one place and hand work to each other.</p></li>
+        <li><h3>Change its mind whenever you like.</h3><p>The chat and image models are files on your disk. Swap in better ones as they appear, and use it for work cloud assistants turn down.</p></li>
+      </ul>
+    </div>
+    <div class="trade">
+      <div><span class="mono">What it asks of you</span><ul><li>A Windows 10 or 11 PC</li><li>An NVIDIA graphics card, ideally with 24 GB</li><li>An afternoon to download models and set it up</li><li>Your PC switched on when you use it from your phone</li></ul></div>
+      <div><span class="mono">What you get back</span><ul><li>An assistant nobody else can read, limit or switch off</li><li>No bill, however much you use it</li><li>Text, pictures, video and music from one place</li><li>Hands on your browser and desktop, with you in charge</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · GET IT -->
+<section class="s get" id="get">
+  <div class="rings"></div>
+  <div class="wrap">
+    <div class="head">
+      <h2>Bring Stotle <em class="s">home.</em></h2>
+      <p class="lede">It is free and the code is on GitHub. Download it, add the models that suit your computer, and double-click one file to start.</p>
+    </div>
+    <div class="dl">
+      <a class="btn solid" href="https://github.com/AATheBuilder/stotle/archive/refs/heads/main.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download ZIP <small>GitHub</small></a>
+      <a class="btn" href="https://github.com/AATheBuilder/stotle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>View the code</a>
+      <a class="btn" href="https://github.com/AATheBuilder/stotle#readme">Setup guide</a>
+      <a class="btn" href="https://github.com/comfyanonymous/ComfyUI">ComfyUI <small>pictures · video · music</small></a>
+    </div>
+    <div class="clone"><code id="cloneCmd"><b>git clone</b> https://github.com/AATheBuilder/stotle.git</code><button id="copyBtn">Copy</button></div>
+
+    <div class="helper">
+      <div class="ask">
+        <h3>Help me choose what to download</h3>
+        <p>Two questions, then a list made for your computer.</p>
+        <div class="q"><span class="mono">Graphics card memory</span>
+          <div class="opts" data-q="gpu"><button id="g24" aria-pressed="true" data-v="24">24 GB or more</button><button id="g16" aria-pressed="false" data-v="16">12 to 16 GB</button><button id="g8" aria-pressed="false" data-v="8">8 GB or less</button><button id="g0" aria-pressed="false" data-v="0">Not sure</button></div></div>
+        <div class="q"><span class="mono">What should it do?</span>
+          <div class="opts" data-q="use"><button id="u1" aria-pressed="false" data-v="chat">Chat, browser and PC tasks</button><button id="u2" aria-pressed="false" data-v="img">Also make pictures</button><button id="u3" aria-pressed="true" data-v="all">Everything</button></div></div>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top"><span>HeyStotle. Runs on your machine, answers to you.</span><a href="https://github.com/AATheBuilder/stotle" class="mono">GitHub</a><a href="#top" class="mono">Back to the top ↑</a></div>
+    <img class="sign" src="assets/banner.jpg" alt="HeyStotle. Your private AI companion." width="1600" height="533" loading="lazy">
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const root = document.documentElement;
+
+  // theme: last choice on this device, otherwise the brand's dark
+  let saved = null; try { saved = localStorage.getItem("heystotle.theme"); } catch (e) {}
+  if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+  $("#themeBtn").onclick = () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("heystotle.theme", root.dataset.theme); } catch (e) {}
+    measure(); frame();
+  };
+
+  // portal: scroll zooms into the eye; the pupil opens as a growing circle that shows the next scene
+  const hero = $("#top"), stage = $("#stage"), face = $("#face"), words = $("#words"), inside = $("#inside"), insideWrap = $("#insideWrap"), ring = $("#ringfx"), nav = $("#nav");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const span = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = (t) => t * t * (3 - 2 * t);
+  let ex = 0, ey = 0, cx = 0, cy = 0, pr = 6, diag = 1000, ticking = false;
+  function measure() {
+    const old = face.style.transform; face.style.transform = "none";
+    const r = face.getBoundingClientRect(), s = stage.getBoundingClientRect(), cs = getComputedStyle(root);
+    ex = r.left - s.left + r.width * parseFloat(cs.getPropertyValue("--eye-x")) / 100;
+    ey = r.top - s.top + r.height * parseFloat(cs.getPropertyValue("--eye-y")) / 100;
+    cx = s.width / 2; cy = s.height / 2; pr = r.width * 0.03; diag = Math.hypot(s.width, s.height);
+    face.style.transform = old;
+  }
+  function frame() {
+    ticking = false;
+    nav.classList.toggle("solid", scrollY > 24);
+    if (still) return;
+    const p = clamp(scrollY / (hero.offsetHeight - innerHeight));
+    const z = ease(span(p, 0.03, 0.46));
+    const scale = Math.pow(18, z);                                     // far enough to fill the screen with the eye, small enough to redraw cleanly
+    const glow = 1 - span(z, 0, 0.3);
+    face.style.setProperty("--glow", glow.toFixed(3));
+    const px = ex + (cx - ex) * z, py = ey + (cy - ey) * z;            // where the eye is on screen now
+    face.style.transform = `translate(${(cx - ex) * z}px, ${(cy - ey) * z}px) scale(${scale})`;
+    const out = span(p, 0, 0.14);
+    words.style.opacity = 1 - out; words.style.transform = `translateY(${out * 70}px)`;
+    const open = ease(span(p, 0.2, 0.36));                             // the pupil clears, edge to edge
+    const grow = ease(span(p, 0.3, 0.52));                             // then the opening carries on outwards by itself
+    const rad = pr * scale * open * 1.08 + grow * grow * diag * 1.05;
+    const full = rad > diag;
+    inside.style.clipPath = full ? "none" : `circle(${rad.toFixed(1)}px at ${px.toFixed(1)}px ${py.toFixed(1)}px)`;
+    face.style.visibility = full ? "hidden" : "visible";
+    ring.style.opacity = open > 0 && !full ? Math.min(1, open * 3) * (1 - span(rad, diag * 0.35, diag * 0.8)) : 0;
+    ring.style.width = ring.style.height = (rad * 2).toFixed(1) + "px";
+    ring.style.transform = `translate(${(px - rad).toFixed(1)}px, ${(py - rad).toFixed(1)}px)`;
+    const settle = ease(span(p, 0.3, 0.7));
+    insideWrap.style.transform = `scale(${0.82 + 0.18 * settle}) translateY(${(1 - settle) * 30}px)`;
+    insideWrap.style.opacity = 0.2 + 0.8 * settle;
+  }
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", () => { measure(); frame(); });
+  addEventListener("load", () => { measure(); frame(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); frame(); });
+  measure(); frame();
+
+  // the three tabs
+  const tabs = $$(".tab"), views = $$(".viewer .phone");
+  const show = (v) => { tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.v === v)); views.forEach((el) => el.classList.toggle("on", el.dataset.v === v)); };
+  tabs.forEach((t, i) => {
+    t.onclick = () => show(t.dataset.v); if (matchMedia("(hover: hover)").matches) t.onmouseenter = () => show(t.dataset.v);
+    t.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n.dataset.v); e.preventDefault();
+    });
+  });
+
+  // sample reel: buttons and arrow keys move along it
+  const reel = $("#reel");
+  const step = (d) => reel.scrollBy({ left: d * Math.min(innerWidth * 0.8, 620), behavior: "smooth" });
+  $("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1);
+  reel.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { step(1); e.preventDefault(); } if (e.key === "ArrowLeft") { step(-1); e.preventDefault(); } });
+  const song = $("#song"), bars = $("#bars");
+  song.addEventListener("play", () => bars.classList.add("on"));
+  ["pause", "ended"].forEach((ev) => song.addEventListener(ev, () => bars.classList.remove("on")));
+
+  // copy the clone command
+  $("#copyBtn").onclick = async (e) => {
+    const b = e.currentTarget, text = $("#cloneCmd").textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
+    catch (err) { const r = document.createRange(); r.selectNodeContents($("#cloneCmd")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+    setTimeout(() => (b.textContent = "Copy"), 1800);
+  };
+
+  // download helper
+  const pick = { gpu: "24", use: "all" };
+  const CHAT = {
+    24: "A 35B model with vision (Qwen 35B-A3B class, 4-bit), about 18 to 20 GB. Fast, with strong tool use.",
+    16: "A 12B to 14B model (Qwen 14B or Gemma 12B, Q4), about 10 to 12 GB, leaving room for pictures.",
+    8: "An 8B model (Qwen 8B, Q4), about 6 GB.",
+  };
+  function render() {
+    const g = pick.gpu === "0" ? "16" : pick.gpu, steps = [];
+    steps.push("<b>Stotle itself</b><small>The ZIP above. Unzip it anywhere and install Python 3.12 or newer.</small>");
+    steps.push("<b>Google Chrome</b><small>Stotle drives its own Chrome window for Browser Use.</small>");
+    steps.push("<b>A chat model and a local server for it</b><small>" + CHAT[g] + " Any OpenAI-compatible local server works, such as llama.cpp.</small>");
+    if (pick.use !== "chat") {
+      steps.push("<b>ComfyUI</b><small>The engine behind pictures, video and music. Install it at C:\\ComfyUI.</small>");
+      steps.push(g === "8"
+        ? "<b>Z-Image Turbo</b><small>The fast picture model, about 4 GB, plus its text encoder and VAE. Skip the larger models on this card.</small>"
+        : "<b>Z-Image Turbo and Krea 2 Turbo</b><small>The fast and studio picture models, about 4 GB and 7 GB, plus their text encoders and VAEs." + (g === "24" ? " Add Qwen Image 2.1 for lifelike photos if you like, about 17 GB more." : "") + "</small>");
+    }
+    if (pick.use === "all" && g !== "8") {
+      if (g === "24") steps.push("<b>LTX 2.5 for video</b><small>Five files, roughly 30 GB together. Stotle frees memory for it while a video renders.</small>");
+      steps.push("<b>ACE-Step 1.5 Turbo for music</b><small>One file, about 10 GB." + (g === "16" ? " Video with LTX 2.5 is built for 24 GB cards; on yours it will be slow or may not fit." : "") + "</small>");
+      steps.push("<b>FFmpeg</b><small>Needed for sound and video.</small>");
+    }
+    let warn = "";
+    if (pick.gpu === "0") warn = "To check, press Ctrl + Shift + Esc, open Performance, click GPU and read “Dedicated GPU memory”. This list assumes a mid-range card.";
+    else if (g === "8" && pick.use === "all") warn = "Video and music need more memory than an 8 GB card has. Start with chat and the fast picture model.";
+    else if (g === "8") warn = "With 8 GB, expect simpler answers than the larger models give, and run one thing at a time.";
+    $("#result").innerHTML = "<ol>" + steps.map((s) => "<li><div>" + s + "</div></li>").join("") + "</ol>" + (warn ? `<div class="warn">${warn}</div>` : "") +
+      '<div class="warn">Exact file names and folders are in the <a href="https://github.com/AATheBuilder/stotle#readme">setup guide</a>. When everything is in place, double-click <b>stotle-launch.bat</b>.</div>';
+  }
+  $$(".opts").forEach((box) => box.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    pick[box.dataset.q] = b.dataset.v; render();
+  }));
+  render();
+})();
+</script>
+</body>
+</html>
