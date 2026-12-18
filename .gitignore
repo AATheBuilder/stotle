@@ -46,6 +46,9 @@ toolkit/*
 # Claude Code session files
 .claude/
 
+# Stotle's own Python packages (made by Install Stotle.bat)
+.venv/
+
 # Optional local add-ons (your own extra models and tools; never part of the repository)
 server/stotle_*_addons.py
 web/addons.js

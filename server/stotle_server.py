@@ -213,6 +213,35 @@ BASALT_DIR = Path(_local("basalt_dir", "STOTLE_BASALT_DIR") or ENGINE_DIR / "bas
 MODEL_LABEL = _local("model_label") or {"basalt": "Local model on Basalt", "strata": f"Qwen4 35B {_BUILD_LABEL}, IQ3 on Strata"}.get(ENGINE_KIND, "Local model")
 MODEL_SHORT = _local("model_short") or {"basalt": "on Basalt", "strata": "on Strata"}.get(ENGINE_KIND, "local model")
 BASALT_EXE = BASALT_DIR / "bin" / "basalt.exe"
+MODEL_URL_FIXED = bool(_local("model_url", "STOTLE_MODEL_URL"))
+MODEL_PORTS = (18080, 8080, 1234, 11434)      # Stotle's default, llama.cpp, LM Studio, Ollama
+
+
+async def find_model_server() -> bool:
+    """No address was set and nothing answers at the default: look for a local model server on the usual ports."""
+    global STRATA_URL, STRATA_MODEL, MODEL_LABEL, MODEL_SHORT
+    if MODEL_URL_FIXED:
+        return False
+    for port in MODEL_PORTS:
+        url = f"http://127.0.0.1:{port}"
+        try:
+            async with http_session().get(f"{url}/v1/models", timeout=aiohttp.ClientTimeout(total=1.5)) as r:
+                if r.status != 200:
+                    continue
+                ids = [m.get("id") for m in ((await r.json()).get("data") or []) if isinstance(m, dict) and m.get("id")]
+        except Exception:
+            continue
+        if not ids:
+            continue
+        STRATA_URL = url
+        if not _local("model_name", "STOTLE_MODEL_NAME"):
+            STRATA_MODEL = ids[0]
+        if not _local("model_label"):
+            name = str(STRATA_MODEL).replace("\\", "/").split("/")[-1].removesuffix(".gguf")
+            MODEL_LABEL, MODEL_SHORT = name, (name if len(name) <= 22 else name[:20] + "…")
+        log(f"[engine] found a model server at {url} (model {STRATA_MODEL})")
+        return True
+    return False
 BASALT_CONFIG = ENGINE_DIR / "basalt_stotle.json"
 PEER_URL = _local("gpu_peer_url", "STOTLE_GPU_PEER_URL").rstrip("/")   # another local model app that shares the graphics card; "" = none
 MEDIA_URL = "http://127.0.0.1:8071"
@@ -424,9 +453,12 @@ class Engine:
             self.detail = "Loading the model"
             t0 = time.time()
             if ENGINE_KIND == "external":
+                if await find_model_server():
+                    self.state, self.detail = "ready", ""
+                    return
                 self.state = "error"
                 self.detail = (f"No model server is answering at {STRATA_URL}. Start your local model server "
-                               "(for example llama-server), then send your message again.")
+                               "(LM Studio, Ollama or llama-server), then send your message again.")
                 log("[engine]", self.detail)
                 raise RuntimeError(self.detail)
             if ENGINE_KIND == "basalt":

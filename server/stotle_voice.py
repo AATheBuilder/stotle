@@ -20,7 +20,6 @@ import wave
 import aiohttp
 import numpy as np
 from aiohttp import web
-import whisper
 
 if sys.stdout is None:
     sys.stdout = open(os.devnull, "w", encoding="utf-8")
@@ -155,6 +154,7 @@ if FASTER_WHISPER is None:
         _torch.set_num_threads(12)
     except Exception:
         pass
+    import whisper          # only needed when faster-whisper is not installed
     WHISPER_MODEL = whisper.load_model(WHISPER_MODEL_NAME, device="cpu")
     _FAST_OPTS = whisper.DecodingOptions(language="en", fp16=False, without_timestamps=True, prompt="Hi Stotle.")
     try:

@@ -12,12 +12,14 @@
 
 <p align="center">
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-6747e8?style=flat-square">
-  <img alt="Python 3.12 or newer" src="https://img.shields.io/badge/Python-3.12%2B-6747e8?style=flat-square">
+  <img alt="Python 3.10 or newer" src="https://img.shields.io/badge/Python-3.10%2B-6747e8?style=flat-square">
   <img alt="Runs locally" src="https://img.shields.io/badge/runs-100%25%20local-a78bfa?style=flat-square">
   <img alt="No subscription" src="https://img.shields.io/badge/subscription-none-a78bfa?style=flat-square">
 </p>
 
 <p align="center">
+  <a href="https://aathebuilder.github.io/stotle/"><b>Website</b></a> ·
+  <a href="https://github.com/AATheBuilder/stotle/releases/latest"><b>Download</b></a> ·
   <a href="#what-it-does">What it does</a> ·
   <a href="#made-with-stotle">Made with Stotle</a> ·
   <a href="#quick-start">Quick start</a> ·
@@ -84,15 +86,29 @@ Video and music samples: [`website/assets/demo-video.mp4`](website/assets/demo-v
 
 ## Quick start
 
-1. Download this repository and unzip it anywhere.
-2. Install the prerequisites listed [below](#prerequisites): Python, Chrome, FFmpeg and ComfyUI.
-3. Start a chat model on port `18080` with any OpenAI-compatible local server. With [llama.cpp](https://github.com/ggml-org/llama.cpp):
-   ```powershell
-   llama-server -m your-model.gguf --mmproj your-mmproj.gguf --port 18080 --ctx-size 65536 --jinja -ngl 99
-   ```
-4. Double-click `stotle-launch.bat`. Stotle opens at `http://127.0.0.1:8070`.
+**1. Install Stotle.** [Download Stotle.zip](https://github.com/AATheBuilder/stotle/releases/latest/download/Stotle.zip), unzip it anywhere and double-click **Install Stotle**. Or paste this one line into PowerShell:
 
-Chat, Browser Use and Screen Use work with just these. For pictures, video and music, add the media models from [Recommended Local Models](#recommended-local-models); without ComfyUI the launcher says so and carries on.
+```powershell
+irm https://aathebuilder.github.io/stotle/install.ps1 | iex
+```
+
+The installer sets up Stotle's own Python packages (in a `.venv` folder, so nothing else on your PC changes), downloads the local voice, and puts **Stotle** on your Desktop and in the Start menu. It offers to install Python and FFmpeg if they are missing. Windows may ask you to confirm running a downloaded file.
+
+**2. Give it a chat model.** Stotle uses any local model server and finds it by itself:
+
+| You use | What to do |
+| :--- | :--- |
+| [LM Studio](https://lmstudio.ai) | Load a model and turn on its local server |
+| [Ollama](https://ollama.com) | Pull a model; it is ready |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | `llama-server -m your-model.gguf --mmproj your-mmproj.gguf --port 18080 --ctx-size 65536 --jinja -ngl 99` |
+
+A model with tool calling and vision gives you everything; see [Recommended Local Models](#recommended-local-models).
+
+**3. Open Stotle** from the Desktop or the Start menu. It opens in its own window. Close the small Stotle console window to stop it.
+
+Chat, Browser Use, Screen Use and voice work with just these. For pictures, video and music, add ComfyUI and the media models from [Recommended Local Models](#recommended-local-models); without ComfyUI Stotle says so and carries on.
+
+To remove it, run `setup\uninstall.ps1` (your chats and pictures in `data` are kept) and delete the folder.
 
 ---
 
@@ -118,13 +134,12 @@ Chat, Browser Use and Screen Use work with just these. For pictures, video and m
 
 ## Prerequisites
 
-1. **Windows 10/11** with **Python 3.12+** (tested on Python 3.12–3.14).
+**Install Stotle** checks these for you. For reference:
+
+1. **Windows 10/11** with **Python 3.10+** (tested on Python 3.12–3.14).
 2. **ComfyUI v0.12.2+** installed at `C:\ComfyUI` (or set `COMFY_DIR`) with its own `.venv` — v0.12.2+ includes native **ACE-Step 1.5** and **LTX-2.5** nodes out of the box.
 3. **Google Chrome** (for Stotle's live browser panel) and **FFmpeg** on `PATH` (for audio/video tooling).
-4. **Python packages** for the app & voice servers:
-   ```powershell
-   pip install -r requirements.txt
-   ```
+4. **Python packages** for the app & voice servers, installed by **Install Stotle** (by hand: `pip install -r requirements.txt`).
    *(The media server runs inside `C:\ComfyUI\.venv`: install `aiohttp` and `huggingface_hub` there.)*
 
 ---
@@ -216,7 +231,7 @@ Stotle has no login. It listens on `127.0.0.1`, so only your PC can reach it. If
 ## Running Stotle
 
 ### First Launch
-Double-click `stotle-launch.bat` or run:
+Open **Stotle** from the Desktop or Start menu, double-click `stotle-launch.bat`, or run:
 ```powershell
 python server\stotle_launcher.py
 ```
@@ -277,6 +292,8 @@ Each run is saved under `bench/evals/` and compared with the previous one. A loc
 
 ```text
 Stotle/
+├── Install Stotle.bat         # One-click setup: packages, local voice, shortcuts
+├── setup/                     # install.ps1 and uninstall.ps1
 ├── stotle-launch.bat          # Main Windows launcher
 ├── server/
 │   ├── stotle_launcher.py     # Orchestrates ComfyUI, media, voice, app & LLM monitor

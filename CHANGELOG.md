@@ -13,7 +13,8 @@
 - **Longer video**: LTX 2.5 clips up to 12 seconds.
 - **Push notifications** when a task finishes or needs your OK, and bulk delete for chats.
 - **Schedules**: an "in N minutes" option, and media tools are allowed in scheduled runs.
-- **Any model server**: Stotle talks to whatever OpenAI-compatible server you run (llama.cpp, LM Studio, Ollama). Paths and names live in your own `data/settings.json`.
+- **One-click install**: double-click Install Stotle for its packages, the local voice and Desktop and Start menu shortcuts. Stotle opens in its own window.
+- **Any model server**: Stotle talks to whatever OpenAI-compatible server you run (llama.cpp, LM Studio, Ollama). It finds a running one by itself. Paths and names live in your own `data/settings.json`.
 - **Voice stays local**: speech uses the local Kokoro voice. Microsoft's online voices are off unless you switch them on.
 - **Evals**: 44 small real jobs with pass/fail checks, to measure a change before and after.
 - **The HeyStotle website**, in `website/`.

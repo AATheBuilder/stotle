@@ -5,7 +5,8 @@ try { $st = Invoke-RestMethod -TimeoutSec 5 http://127.0.0.1:8070/api/status; if
 $root = Split-Path $PSScriptRoot -Parent
 $owner = Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object { $_.CommandLine -match 'stotle_launcher\.py' } | Select-Object -First 1
 if (-not $owner) { Write-Host "The Stotle window is not open; start it with stotle-launch.bat."; exit 1 }
-$pyw = Join-Path (Split-Path (Get-Command python).Source) 'pythonw.exe'
+$pyw = Join-Path $root '.venv\Scripts\pythonw.exe'
+if (-not (Test-Path $pyw)) { $pyw = Join-Path (Split-Path (Get-Command python).Source) 'pythonw.exe' }
 $env:STOTLE_OWNER_PID = "$($owner.ProcessId)"
 $env:STRATA_DATA_DIR = Join-Path $root 'engine\app'
 $env:STOTLE_STOP_COMFY = '1'

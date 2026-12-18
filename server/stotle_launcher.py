@@ -103,6 +103,20 @@ def status() -> dict:
         return {}
 
 
+def open_app(url: str) -> None:
+    """Opens Stotle: in its own window with no address bar when "app_window" is on in data/settings.json
+    (the installer turns it on), otherwise as a tab in the default browser."""
+    if local("app_window", "STOTLE_APP_WINDOW").lower() in ("true", "1", "yes"):
+        roots = [os.environ.get(v, "") for v in ("ProgramFiles", "ProgramFiles(x86)", "LocalAppData")]
+        for rel in (r"Google\Chrome\Application\chrome.exe", r"Microsoft\Edge\Application\msedge.exe"):
+            for root in roots:
+                exe = Path(root) / rel if root else None
+                if exe and exe.exists():
+                    subprocess.Popen([str(exe), f"--app={url}", "--window-size=1320,860"], creationflags=DETACHED)
+                    return
+    webbrowser.open(url)
+
+
 def main() -> None:
     os.system("")  # enable colours
     LOGS.mkdir(exist_ok=True)
@@ -154,6 +168,10 @@ def main() -> None:
         state = st.get("state", "")
         if state == "ready":
             break
+        if state == "error" and kind == "external":
+            # no model server yet: open Stotle anyway, it explains what to start and finds it by itself later
+            print(f"\n  {DIM}{st.get('detail')}{RST}")
+            break
         if state == "error":
             print(f"\n  The model did not start: {st.get('detail')}\n  Details: {LOGS / 'stotle_server.log'}")
             input("\n  Press Enter to close.")
@@ -166,12 +184,12 @@ def main() -> None:
             return
         time.sleep(1.5)
 
-    print(f"\n  {OK}●{RST} Ready in {time.time() - t0:.0f} s")
+    print(f"\n  {OK}●{RST} {'Ready' if state == 'ready' else 'Open'} in {time.time() - t0:.0f} s")
     print(f"    Laptop  http://127.0.0.1:8070")
     if PHONE:
         print(f"    Phone   {PHONE}")
     print(f"\n  {DIM}Close this window (X) to stop Stotle.{RST}\n")
-    webbrowser.open("http://127.0.0.1:8070/")
+    open_app("http://127.0.0.1:8070/")
     time.sleep(2)
 
     # the dashboard: Strata's live monitor (q leaves it; Stotle keeps running until this window closes)
