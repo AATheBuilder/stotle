@@ -119,6 +119,11 @@ def open_app(url: str) -> None:
 
 def main() -> None:
     os.system("")  # enable colours
+    for stream in (sys.stdout, sys.stderr):      # never fail on a symbol the console or a log file cannot show
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
     LOGS.mkdir(exist_ok=True)
     print(f"\n  {LAV}Stotle{RST}  {DIM}starting…{RST}\n")
 
@@ -184,7 +189,7 @@ def main() -> None:
             return
         time.sleep(1.5)
 
-    print(f"\n  {OK}●{RST} {'Ready' if state == 'ready' else 'Open'} in {time.time() - t0:.0f} s")
+    print(f"\n  {OK}●{RST} {'Ready' if state == 'ready' else 'Open'} in {time.time() - t0:.0f} s")
     print(f"    Laptop  http://127.0.0.1:8070")
     if PHONE:
         print(f"    Phone   {PHONE}")
