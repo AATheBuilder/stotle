@@ -110,6 +110,18 @@ Chat, Browser Use, Screen Use and voice work with just these. For pictures, vide
 
 To remove it, run `setup\uninstall.ps1` (your chats and pictures in `data` are kept) and delete the folder.
 
+### Open by design
+
+Stotle does not lock you into one setup. These are your choices, with a plain note on what has been tested so far:
+
+- **Bring your own engine.** Stotle talks to any OpenAI-compatible local server and looks for one on ports `18080`, `8080`, `1234` and `11434`. It is built and tested daily on a llama.cpp-compatible server. LM Studio and Ollama use the same interface and are found the same way, but have had less testing; if yours needs a nudge, set `model_url` in `data/settings.json` or `STOTLE_MODEL_URL`.
+- **Bring your own model.** Any model your engine can load works for chat. Tool calling and vision unlock Browser Use and Screen Use.
+- **Bring your own Python, or let the installer fetch it.** The installer uses the Python and FFmpeg you already have. If they are missing it offers to install them with `winget`, or you can install them yourself first. That automatic path has had less testing than the rest.
+- **Read it before you run it.** The installer is two short, readable scripts (`Install Stotle.bat` and `setup/install.ps1`), not a signed program, so Windows may ask you to confirm. Prefer the manual route? `pip install -r requirements.txt`, then `stotle-launch.bat`.
+- **Add only what you want.** Chat needs just an engine. Voice, pictures, video and music are each optional and switch on when their models are present.
+
+Something not working on your setup? [Open an issue](https://github.com/AATheBuilder/stotle/issues) and say which engine you use.
+
 ---
 
 ## Architecture & Ports

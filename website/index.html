@@ -206,6 +206,8 @@ section.s { padding: clamp(90px, 13vw, 190px) 0; position: relative; overflow-x:
 @keyframes bar { 0%, 100% { height: 14%; } 50% { height: 92%; } }
 .song audio { width: 100%; height: 40px; }
 .note { margin-top: 12px; color: var(--haze); font-size: 14.5px; max-width: 46em; }
+.note b { color: var(--bone); font-weight: 500; }
+.get .note { margin-top: 18px; }
 
 /* 5 · why */
 .why { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 40px; }
@@ -454,6 +456,7 @@ footer .sign { width: 100%; margin: 34px 0 22px; border-radius: clamp(12px, 1.6v
       <a class="btn" href="https://github.com/comfyanonymous/ComfyUI">ComfyUI <small>pictures · video · music</small></a>
     </div>
     <div class="clone"><code id="cloneCmd"><b>irm</b> https://aathebuilder.github.io/stotle/install.ps1 <b>| iex</b></code><button id="copyBtn">Copy</button></div>
+    <p class="note"><b>Bring your own engine.</b> Stotle finds LM Studio, Ollama or llama.cpp by itself and works with any model they can load. It is tested daily on llama.cpp; the others use the same interface and have had less testing. The installer is a short script you can read first, so Windows may ask you to confirm it.</p>
 
     <div class="helper">
       <div class="ask">
