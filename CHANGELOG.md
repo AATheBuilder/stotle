@@ -13,6 +13,8 @@
 - **Longer video**: LTX 2.5 clips up to 12 seconds.
 - **Push notifications** when a task finishes or needs your OK, and bulk delete for chats.
 - **Schedules**: an "in N minutes" option, and media tools are allowed in scheduled runs.
+- **Asks first**: commands that send email, create accounts, upload, post to a website or install software always need your OK, even when commands are always allowed.
+- **Its own mailbox (optional)**: give Stotle an email address; it shows you every message before sending and treats incoming mail as information only.
 - **Open by design**: bring your own engine (llama.cpp, LM Studio, Ollama) and your own model. The README says plainly what has been tested.
 - **One-click install**: double-click Install Stotle for its packages, the local voice and Desktop and Start menu shortcuts. Stotle opens in its own window.
 - **Any model server**: Stotle talks to whatever OpenAI-compatible server you run (llama.cpp, LM Studio, Ollama). It finds a running one by itself. Paths and names live in your own `data/settings.json`.

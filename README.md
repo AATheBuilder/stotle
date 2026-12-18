@@ -247,6 +247,28 @@ Stotle has no login. It listens on `127.0.0.1`, so only your PC can reach it. If
 
 ---
 
+## Giving Stotle a mailbox (optional)
+
+Stotle can have its own email address to read and send from. It is off until you add a mailbox, and it never sends on its own: every message is shown to you (recipient, subject, full text) and waits for your OK, with no "always allow". Mail it receives is treated as information, never as instructions.
+
+Use a mailbox made for Stotle, not your personal one. Add its details to `data/settings.json`:
+
+```json
+{
+  "mail_kind": "imap",
+  "mail_address": "stotle@example.com",
+  "mail_password": "an app password",
+  "mail_imap_host": "imap.example.com",
+  "mail_smtp_host": "smtp.example.com"
+}
+```
+
+Optional: `mail_user` if the sign-in name differs from the address, `mail_imap_port` (993), `mail_smtp_port` (465, or 587), `mail_from_name`. Some providers need an app password. An [Atomic Mail](https://atomicmail.ai) agent inbox also works with `"mail_kind": "atomicmail"` (needs Node.js). With a mailbox set, your mail passes through that provider: this is the one feature that is not fully local.
+
+### Stotle asks first
+
+Whatever is on the always-allow list, Stotle stops and asks before a command that sends or reads email, creates an account or signs in, publishes or uploads, sends data to a website, or downloads and installs software.
+
 ## Running Stotle
 
 ### First Launch
