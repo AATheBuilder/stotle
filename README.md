@@ -33,6 +33,13 @@
 
 ---
 
+## See it in 50 seconds
+
+<p align="center">
+  <a href="https://aathebuilder.github.io/stotle/assets/launch-reel.mp4"><img src="website/assets/launch-reel-poster.jpg" alt="Watch the Stotle launch reel" width="260"></a><br>
+  <a href="https://aathebuilder.github.io/stotle/assets/launch-reel.mp4"><b>▶ Watch the reel</b></a> · real runs of Browser Use and Screen Use, recorded on a laptop
+</p>
+
 ## What it does
 
 | | |

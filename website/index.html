@@ -207,6 +207,8 @@ section.s { padding: clamp(90px, 13vw, 190px) 0; position: relative; overflow-x:
 .song audio { width: 100%; height: 40px; }
 .note { margin-top: 12px; color: var(--haze); font-size: 14.5px; max-width: 46em; }
 .note b { color: var(--bone); font-weight: 500; }
+.reelvid { margin: clamp(28px, 4vw, 48px) auto 0; max-width: 380px; border-radius: 30px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 90px -30px rgba(167, 139, 250, .45); }
+.reelvid video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #0a0616; }
 .get .note { margin-top: 18px; }
 
 /* 5 · why */
@@ -347,6 +349,16 @@ footer .sign { width: 100%; margin: 34px 0 22px; border-radius: clamp(12px, 1.6v
 </section>
 
 <!-- 3 · HOW IT WORKS -->
+<section class="s watch" id="watch">
+  <div class="wrap">
+    <div class="head">
+      <h2>See it in<br><em class="s">50 seconds.</em></h2>
+      <p class="lede">Real runs of Browser Use and Screen Use, recorded on a laptop and sped up. The soundtrack was made with Stotle too.</p>
+    </div>
+    <div class="reelvid"><video src="assets/launch-reel.mp4" poster="assets/launch-reel-poster.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Stotle launch reel"></video></div>
+  </div>
+</section>
+
 <section class="s" id="work">
   <div class="wrap">
     <div class="head">
